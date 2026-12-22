@@ -1,7 +1,7 @@
 {
   "name": "tracepass-dpp-assistant",
   "displayName": "TracePass DPP Assistant",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "EU Digital Product Passport answers with sources cited: whether a product type needs a passport and from when, the required fields, EU DPP Registry guidance, law changes, and draft passports in your TracePass account.",
   "author": {
     "name": "TracePass LTD",

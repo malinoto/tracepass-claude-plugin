@@ -24,6 +24,20 @@ names its sources and carries a disclaimer.
 | `eu-registry-registration` | Explains EU DPP Registry registration, identifiers, data carriers, data formats and access |
 | `dpp-law-changes` | Reports what changed in the law and standards for your categories since a date |
 
+## What it can change
+
+Most tools only read. These act in your own TracePass account, and only when you ask:
+
+- **Create** (`create_draft_passport`): adds a product and a draft passport for it. The
+  assistant never publishes; a person in your company publishes the draft in TracePass.
+- **Save or correct** (`update_profile`): saves or overwrites the company facts it keeps to
+  tailor answers (role, product categories, markets).
+- **Delete** (`delete_profile`): deletes all of those company facts. It cannot be undone.
+- **Send** (`report_answer`): sends your report of a wrong or unclear answer to the
+  TracePass team for review.
+
+It never publishes, pays, or changes who can access anything.
+
 ## Install
 
 In Claude, add the plugin from the directory. In Claude Code you can also add this

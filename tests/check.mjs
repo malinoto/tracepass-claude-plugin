@@ -116,6 +116,11 @@ const prose = readme.replace(/```[\s\S]*?```/g, "");
 if (prose.split(/\s+/).filter(Boolean).length < 40) fail("README: under 40 words outside code blocks");
 for (const s of skillNames) if (!readme.includes(`\`${s}\``)) fail(`README: does not name skill ${s}`);
 if (!readme.includes(CONNECTOR_URL)) fail("README: does not name the connector URL");
+// The directory refuses a plugin whose server can send, publish, delete, pay or change
+// access unless the README says so in plain words: every tool that writes is named there.
+const WRITE_TOOLS = ["create_draft_passport", "update_profile", "delete_profile", "report_answer"];
+const canChange = /## What it can change\n([\s\S]*?)\n## /.exec(readme)?.[1] ?? "";
+for (const t of WRITE_TOOLS) if (!canChange.includes(`\`${t}\``)) fail(`README: "What it can change" does not name ${t}`);
 
 if (process.argv.includes("--live")) {
   const headers = { "Content-Type": "application/json", Accept: "application/json, text/event-stream" };
@@ -136,6 +141,7 @@ if (process.argv.includes("--live")) {
     const a = t.annotations ?? {};
     if (!(a.title ?? t.title)) fail(`live tool ${t.name}: no title`);
     if (a.readOnlyHint === undefined && a.destructiveHint === undefined) fail(`live tool ${t.name}: no read-only or destructive hint`);
+    if (a.readOnlyHint !== true && !WRITE_TOOLS.includes(t.name)) fail(`live tool ${t.name} writes but README "What it can change" does not name it`);
   }
 }
 
