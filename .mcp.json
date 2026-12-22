@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tracepass-dpp-assistant": {
+      "type": "http",
+      "url": "https://ai.tracepass.eu/compliance/mcp"
+    }
+  }
+}

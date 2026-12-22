@@ -1,0 +1,15 @@
+{
+  "name": "tracepass",
+  "description": "TracePass plugins for Claude: EU Digital Product Passport answers and draft passports.",
+  "owner": {
+    "name": "TracePass LTD",
+    "email": "info@tracepass.eu"
+  },
+  "plugins": [
+    {
+      "name": "tracepass-dpp-assistant",
+      "source": "./",
+      "description": "EU Digital Product Passport answers with the article cited, EU DPP Registry guidance and draft passports in your TracePass account."
+    }
+  ]
+}
