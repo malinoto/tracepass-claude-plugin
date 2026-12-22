@@ -1,7 +1,7 @@
 {
   "name": "tracepass-dpp-assistant",
   "displayName": "TracePass DPP Assistant",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "EU Digital Product Passport answers with sources cited: whether a product type needs a passport and from when, the required fields, EU DPP Registry guidance, law changes, and draft passports in your TracePass account.",
   "author": {
     "name": "TracePass LTD",
@@ -10,7 +10,7 @@
   },
   "homepage": "https://www.tracepass.eu/docs/dpp-assistant",
   "documentationUrl": "https://www.tracepass.eu/docs/dpp-assistant",
-  "supportUrl": "mailto:info@tracepass.eu",
+  "supportUrl": "https://www.tracepass.eu/docs/dpp-assistant",
   "privacyPolicyUrl": "https://www.tracepass.eu/privacy",
   "termsOfServiceUrl": "https://www.tracepass.eu/terms",
   "repository": "https://github.com/malinoto/tracepass-claude-plugin",

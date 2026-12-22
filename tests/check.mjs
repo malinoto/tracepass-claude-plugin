@@ -40,6 +40,10 @@ for (const key of ["version", "description", "license", "homepage", "repository"
   if (typeof plugin[key] !== "string" || plugin[key] === "") fail(`plugin.json: ${key} missing`);
 }
 if (!plugin.author?.name) fail("plugin.json: author.name missing");
+// The directory shows only https links; it strikes out a mailto: support link.
+for (const key of ["homepage", "documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl"]) {
+  if (!/^https:\/\//.test(plugin[key] ?? "")) fail(`plugin.json: ${key} must be an https URL`);
+}
 if (!existsSync(join(root, "LICENSE"))) fail("LICENSE missing");
 else if (readFileSync(join(root, "LICENSE"), "utf8") !== readFileSync(join(root, PLUGIN, "LICENSE"), "utf8"))
   fail(`${PLUGIN}/LICENSE differs from LICENSE`);
