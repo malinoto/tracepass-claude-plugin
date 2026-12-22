@@ -9,7 +9,7 @@
     {
       "name": "tracepass-dpp-assistant",
       "source": "./plugin",
-      "description": "EU Digital Product Passport answers with the article cited, EU DPP Registry guidance and draft passports in your TracePass account."
+      "description": "EU Digital Product Passport answers with sources cited, EU DPP Registry guidance and draft passports in your TracePass account."
     }
   ]
 }

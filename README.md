@@ -1,7 +1,7 @@
 # TracePass DPP Assistant for Claude
 
-Answers about EU Digital Product Passports (DPP), with the article of EU law behind each
-answer, and draft passports in your TracePass account. The plugin is in
+Answers about EU Digital Product Passports (DPP), with the sources behind each answer
+named, and draft passports in your TracePass account. The plugin is in
 [`plugin/`](plugin/): its [README](plugin/README.md) says what it does, what it sends where,
 and its limits.
 

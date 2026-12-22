@@ -1,7 +1,7 @@
 # TracePass DPP Assistant for Claude
 
-Answers about EU Digital Product Passports (DPP), with the article of EU law behind each
-answer. Ask whether a product type needs a passport and from when, which fields the
+Answers about EU Digital Product Passports (DPP), with the sources behind each answer
+named. Ask whether a product type needs a passport and from when, which fields the
 passport must carry and who holds each one, how passports are registered in the EU DPP
 Registry, which identifiers and data carriers to use, and what changed in the law for your
 product categories. When you are ready, the same connection creates a **draft** passport
