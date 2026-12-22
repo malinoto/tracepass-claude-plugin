@@ -7,6 +7,10 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+// The plugin lives in plugin/, the folder submitted to the directory. The directory
+// refuses scripts and other non-text files in it from an unverified organisation, so
+// the tests, CI and the icon stay outside it.
+const PLUGIN = "plugin";
 const failures = [];
 const fail = (msg) => failures.push(msg);
 const readJson = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
@@ -29,7 +33,7 @@ const CONNECTOR_URL = "https://ai.tracepass.eu/compliance/mcp";
 const RESERVED = ["claude", "anthropic", "official", "plugin", "mcp", "test"];
 
 // plugin.json
-const plugin = readJson(".claude-plugin/plugin.json");
+const plugin = readJson(`${PLUGIN}/.claude-plugin/plugin.json`);
 if (!/^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/.test(plugin.name ?? "")) fail("plugin.json: name breaks the naming pattern");
 if (RESERVED.includes(plugin.name)) fail("plugin.json: name is a reserved word");
 for (const key of ["version", "description", "license", "homepage", "repository"]) {
@@ -37,14 +41,26 @@ for (const key of ["version", "description", "license", "homepage", "repository"
 }
 if (!plugin.author?.name) fail("plugin.json: author.name missing");
 if (!existsSync(join(root, "LICENSE"))) fail("LICENSE missing");
+else if (readFileSync(join(root, "LICENSE"), "utf8") !== readFileSync(join(root, PLUGIN, "LICENSE"), "utf8"))
+  fail(`${PLUGIN}/LICENSE differs from LICENSE`);
+if ("icon" in plugin) fail("plugin.json: icon names a file; the directory refuses it, upload the icon in the listing");
 
-// marketplace.json lists this plugin at the repo root
+// The submitted folder holds only Markdown, JSON and the licence.
+const walk = (dir) =>
+  readdirSync(join(root, dir), { withFileTypes: true }).flatMap((d) =>
+    d.isDirectory() ? walk(join(dir, d.name)) : [join(dir, d.name)],
+  );
+for (const f of walk(PLUGIN)) {
+  if (!/\.(md|json)$/.test(f) && f !== join(PLUGIN, "LICENSE")) fail(`${f}: only .md, .json and LICENSE belong in ${PLUGIN}/`);
+}
+
+// marketplace.json lists this plugin from its folder
 const market = readJson(".claude-plugin/marketplace.json");
 const listed = market.plugins?.find((p) => p.name === plugin.name);
-if (!listed || listed.source !== "./") fail("marketplace.json: plugin not listed with source ./");
+if (!listed || listed.source !== `./${PLUGIN}`) fail(`marketplace.json: plugin not listed with source ./${PLUGIN}`);
 
 // .mcp.json: one remote server, https, no credentials
-const mcp = readJson(".mcp.json");
+const mcp = readJson(`${PLUGIN}/.mcp.json`);
 const servers = Object.entries(mcp.mcpServers ?? {});
 if (servers.length !== 1) fail(".mcp.json: expected exactly one server");
 for (const [name, s] of servers) {
@@ -54,7 +70,7 @@ for (const [name, s] of servers) {
 }
 
 // skills: front matter, names, tool references, no regulatory data
-const skillsDir = join(root, "skills");
+const skillsDir = join(root, PLUGIN, "skills");
 const skills = readdirSync(skillsDir, { withFileTypes: true }).filter((d) => d.isDirectory());
 if (skills.length === 0) fail("skills: none found");
 const skillNames = new Set(skills.map((d) => d.name));
@@ -88,7 +104,7 @@ for (const dir of skills) {
 }
 
 // README: at least 40 words outside code blocks, names every skill
-const readme = readFileSync(join(root, "README.md"), "utf8");
+const readme = readFileSync(join(root, PLUGIN, "README.md"), "utf8");
 const prose = readme.replace(/```[\s\S]*?```/g, "");
 if (prose.split(/\s+/).filter(Boolean).length < 40) fail("README: under 40 words outside code blocks");
 for (const s of skillNames) if (!readme.includes(`\`${s}\``)) fail(`README: does not name skill ${s}`);
