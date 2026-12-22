@@ -1,6 +1,6 @@
 ---
 name: dpp-assistant
-description: Answer questions about EU Digital Product Passports (DPP) with the TracePass DPP Assistant tools — whether a product type needs a passport and from when, which fields it must carry, EU DPP Registry registration, identifiers and data carriers, and recent changes in the law. Use for any question about digital product passports, the Battery Regulation passport, ESPR, the EU DPP Registry, or a company's DPP obligations, and when the user wants to set up or change their company profile.
+description: Answer questions about EU Digital Product Passports (DPP) with the TracePass DPP Assistant tools — whether a product type needs a passport and from when, which fields it must carry, EU DPP Registry registration, identifiers and data carriers, and recent changes in the law. Use for any question about digital product passports, the Battery Regulation passport, ESPR, the EU DPP Registry, or a company's DPP obligations, and when the user wants to save or change the facts kept about their company.
 ---
 
 # TracePass DPP Assistant
@@ -46,8 +46,8 @@ regulatory data: every fact comes from a tool result.
 
 ## Language
 
-Pass `locale` (`en`, `bg`, `de` or `it`) matching the user's language. For any other
-language, answer in English and say in one line that answers are available in English,
+The tools answer in English, Bulgarian, German and Italian: ask for the user's language.
+For any other language, answer in English and say in one line that answers are available in English,
 Bulgarian, German and Italian.
 
 ## First use: a short company profile

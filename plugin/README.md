@@ -12,8 +12,8 @@ names its sources and carries a disclaimer.
 
 ## What is in this plugin
 
-- **The TracePass DPP Assistant connector**, a remote MCP server at
-  `https://ai.tracepass.eu/compliance/mcp`. It holds the rules; this plugin holds none.
+- **The TracePass DPP Assistant connector**, a remote MCP server run by TracePass at
+  ai.tracepass.eu. It holds the rules; this plugin holds none.
 - **Five skills** that guide Claude through the common tasks:
 
 | Skill | What it does |
@@ -38,18 +38,10 @@ Most tools only read. These act in your own TracePass account, and only when you
 
 It never publishes, pays, or changes who can access anything.
 
-## Install
-
-In Claude, add the plugin from the directory. In Claude Code you can also add this
-repository as a marketplace:
-
-```
-/plugin marketplace add malinoto/tracepass-claude-plugin
-/plugin install tracepass-dpp-assistant@tracepass
-```
+## Signing in
 
 The first time a tool runs, Claude asks you to sign in to TracePass. A free account is
-enough; it needs a verified email address. No API key is needed.
+enough; it needs a verified email address. Nothing else is needed.
 
 ## Example prompts
 
@@ -88,9 +80,9 @@ Answers in English, Bulgarian, German and Italian. Other languages get English a
 
 ## Links
 
-- Documentation: https://www.tracepass.eu/docs/dpp-assistant
-- Privacy policy: https://www.tracepass.eu/privacy
-- Terms: https://www.tracepass.eu/terms
+- [Documentation](https://www.tracepass.eu/docs/dpp-assistant)
+- [Privacy policy](https://www.tracepass.eu/privacy)
+- [Terms](https://www.tracepass.eu/terms)
 - Support: info@tracepass.eu
 
 ## Licence

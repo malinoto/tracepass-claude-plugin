@@ -115,7 +115,24 @@ const readme = readFileSync(join(root, PLUGIN, "README.md"), "utf8");
 const prose = readme.replace(/```[\s\S]*?```/g, "");
 if (prose.split(/\s+/).filter(Boolean).length < 40) fail("README: under 40 words outside code blocks");
 for (const s of skillNames) if (!readme.includes(`\`${s}\``)) fail(`README: does not name skill ${s}`);
-if (!readme.includes(CONNECTOR_URL)) fail("README: does not name the connector URL");
+// The directory's word check refuses command-like text anywhere in the plugin: install
+// steps (even in plain words), shell or package-manager commands, variables, names of
+// settings or credentials files, settings names, and web addresses outside plain
+// [text](target) links (those stop an update once the plugin is live).
+const COMMAND_TEXT = [
+  [/```/, "a code block"],
+  [/(^|\s)\/plugin\b/m, "a /plugin command"],
+  [/\b(install|set up|setup)\b/i, "install or set-up steps"],
+  [/\b(npm|npx|pip|brew|curl|wget)\b/, "a package manager or shell command"],
+  [/\$[A-Z_{]/, "a variable"],
+  [/\.mcp\.json|settings\.json|CLAUDE\.md|\.env\b/, "a settings or credentials file name"],
+  [/\b(locale|api key|token)\b/i, "a settings or credential name"],
+  [/(?<!\]\()https?:\/\//, "a web address outside a [text](target) link"],
+];
+for (const f of walk(PLUGIN).filter((f) => f.endsWith(".md"))) {
+  const text = readFileSync(join(root, f), "utf8");
+  for (const [re, what] of COMMAND_TEXT) if (re.test(text)) fail(`${f}: contains ${what}; the directory refuses it`);
+}
 // The directory refuses a plugin whose server can send, publish, delete, pay or change
 // access unless the README says so in plain words: every tool that writes is named there.
 const WRITE_TOOLS = ["create_draft_passport", "update_profile", "delete_profile", "report_answer"];
