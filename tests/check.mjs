@@ -8,8 +8,8 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 // The plugin lives in plugin/, the folder submitted to the directory. The directory
-// refuses scripts and other non-text files in it from an unverified organisation, so
-// the tests, CI and the icon stay outside it.
+// refuses scripts in it from an unverified organisation, so the tests and CI stay
+// outside it.
 const PLUGIN = "plugin";
 const failures = [];
 const fail = (msg) => failures.push(msg);
@@ -43,15 +43,18 @@ if (!plugin.author?.name) fail("plugin.json: author.name missing");
 if (!existsSync(join(root, "LICENSE"))) fail("LICENSE missing");
 else if (readFileSync(join(root, "LICENSE"), "utf8") !== readFileSync(join(root, PLUGIN, "LICENSE"), "utf8"))
   fail(`${PLUGIN}/LICENSE differs from LICENSE`);
-if ("icon" in plugin) fail("plugin.json: icon names a file; the directory refuses it, upload the icon in the listing");
+// The listing icon: the one image allowed in the folder, at the path the directory reads.
+const ICON = ".claude-plugin/icon.png";
+if (plugin.icon !== ICON) fail(`plugin.json: icon must be ${ICON}`);
 
-// The submitted folder holds only Markdown, JSON and the licence.
+// The submitted folder holds only Markdown, JSON, the licence and the icon.
 const walk = (dir) =>
   readdirSync(join(root, dir), { withFileTypes: true }).flatMap((d) =>
     d.isDirectory() ? walk(join(dir, d.name)) : [join(dir, d.name)],
   );
 for (const f of walk(PLUGIN)) {
-  if (!/\.(md|json)$/.test(f) && f !== join(PLUGIN, "LICENSE")) fail(`${f}: only .md, .json and LICENSE belong in ${PLUGIN}/`);
+  if (!/\.(md|json)$/.test(f) && f !== join(PLUGIN, "LICENSE") && f !== join(PLUGIN, ICON))
+    fail(`${f}: only .md, .json, LICENSE and the icon belong in ${PLUGIN}/`);
 }
 
 // marketplace.json lists this plugin from its folder

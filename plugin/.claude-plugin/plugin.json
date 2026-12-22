@@ -12,6 +12,7 @@
   "privacyPolicyUrl": "https://www.tracepass.eu/privacy",
   "repository": "https://github.com/malinoto/tracepass-claude-plugin",
   "license": "Apache-2.0",
+  "icon": ".claude-plugin/icon.png",
   "keywords": [
     "digital-product-passport",
     "dpp",

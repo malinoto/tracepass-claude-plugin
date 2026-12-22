@@ -17,12 +17,11 @@ repository as a marketplace:
 
 ## This repository
 
-- `plugin/` is the plugin itself: the connector declaration and five skills, Markdown and
-  JSON only.
+- `plugin/` is the plugin itself: the connector declaration, five skills and the listing
+  icon; no scripts.
 - `.claude-plugin/marketplace.json` makes the repository a plugin marketplace.
 - `tests/check.mjs` checks the plugin's structure (`node tests/check.mjs`) and, with
   `--live`, compares it with the live connector. CI runs both on every push and daily.
-- `assets/icon.png` is the listing icon.
 
 ## Licence
 
