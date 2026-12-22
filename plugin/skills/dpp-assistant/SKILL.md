@@ -5,9 +5,9 @@ description: Answer questions about EU Digital Product Passports (DPP) with the 
 
 # TracePass DPP Assistant
 
-The TracePass DPP Assistant connector answers EU Digital Product Passport questions from
-rules TracePass maintains and checks against the published law. This plugin holds no
-regulatory data: every fact comes from a tool result.
+The TracePass DPP Assistant answers EU Digital Product Passport questions from rules
+TracePass maintains and checks against the published law. This skill holds no regulatory
+data: every fact comes from a tool result.
 
 ## The tools
 
@@ -64,17 +64,15 @@ When the profile is empty (`get_profile`) and the user is asking about their own
    in the user's TracePass company.
 
 Later, when the user states another company fact (company size, own brand, sales channels,
-data systems, a named product), offer to save it the same way. Never save silently.
+a named product), offer to save it the same way. Never save silently.
 `get_profile` shows what is stored; `delete_profile` removes all of it.
 
-## Sign-in and limits
+## When a tool cannot answer
 
-Every tool needs a free TracePass account with a verified email; the connector asks the
-user to sign in the first time. If a tool answers that the email is not verified, tell
-the user to verify it in TracePass and try again. Answers are capped per company per day;
-at the cap the tool returns the reset time, so relay it.
+If a tool returns an error instead of an answer, pass its message to the user as it is
+and do not answer the question from memory.
 
-## Related workflows
+## Related skills
 
 - Several products at once: the `assess-product-line` skill.
 - Ready to create passports: the `prepare-draft-passport` skill.
